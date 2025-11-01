@@ -1,0 +1,176 @@
+/* Tipografía y colores */
+body {
+    font-family: 'Roboto', sans-serif;
+    line-height: 1.6;
+    color: #333;
+    margin: 0;
+    padding: 0;
+}
+.navbar-brand {
+    font-family: 'Playfair Display', serif;
+    font-weight:700;
+    font-size:1.8rem;
+}
+
+/* Hero con parallax y overlay */
+.hero {
+    background: url('https://images.unsplash.com/photo-1600891964599-f61ba0e24092?auto=format&fit=crop&w=1470&q=80') no-repeat center center fixed;
+    background-size: cover;
+    height: 90vh;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+.hero::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.4), rgba(0,0,0,0.7));
+}
+.hero-content {
+    position: relative;
+    z-index: 2;
+}
+.hero h1 {
+    font-size: 4rem;
+    font-weight:700;
+    letter-spacing:2px;
+}
+.hero p {
+    font-size: 1.3rem;
+    margin: 20px auto;
+}
+
+/* Animaciones básicas */
+.animate {
+    opacity:0;
+    transform: translateY(20px);
+    animation-fill-mode: forwards;
+}
+.fadeInDown{animation: fadeInDown 1s ease forwards;}
+.fadeInUp{animation: fadeInUp 1s ease forwards;}
+.fadeIn{animation: fadeIn 1s ease forwards;}
+@keyframes fadeIn{to{opacity:1;}}
+@keyframes fadeInUp{to{opacity:1; transform:translateY(0);}}
+@keyframes fadeInDown{to{opacity:1; transform:translateY(0);}}
+
+/* Animaciones al scroll */
+.fadeInScroll {
+    opacity:0;
+    transform: translateY(20px);
+    transition: all 0.8s ease-out;
+}
+.fadeInActive {
+    opacity:1;
+    transform: translateY(0);
+}
+
+/* Menú gourmet */
+.gourmet-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: 15px;
+}
+.gourmet-card img {
+    width:100%;
+    border-radius: 15px;
+    transition: transform 0.5s ease, filter 0.5s ease;
+}
+.gourmet-card:hover img {
+    transform: scale(1.08);
+    filter: brightness(1.1);
+}
+.overlay {
+    position: absolute;
+    inset:0;
+    background: rgba(0,0,0,0.6);
+    color: #fff;
+    opacity:0;
+    transition: opacity 0.5s ease;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+}
+.gourmet-card:hover .overlay {opacity:1;}
+.ingredients {padding:10px; font-size:0.95rem;}
+
+/* Botones */
+.gourmet-btn {
+    transition: all 0.3s ease;
+}
+.gourmet-btn:hover {
+    background-color: #e0a800;
+    transform: scale(1.05);
+}
+
+/* Carrusel con parallax */
+.parallax-light {
+    background: url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1470&q=80') no-repeat center center fixed;
+    background-size: cover;
+}
+.carousel-caption h5 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight:700;
+    text-shadow:2px2px8px rgba(0,0,0,0.7);
+}
+.carousel-item img {
+    transition: transform 0.6s ease;
+}
+.carousel-item:hover img {
+    transform: scale(1.05);
+}
+
+/* Galería con parallax */
+.parallax-gallery {
+    background: url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1470&q=80') no-repeat center center fixed;
+    background-size: cover;
+    padding: 80px 0;
+}
+.gallery-img {
+    transition: transform 0.3s, filter 0.3s;
+    border-radius: 10px;
+}
+.gallery-img:hover {
+    transform: scale(1.05);
+    filter: brightness(1.1);
+}
+
+/* Footer */
+footer {
+    background-color: #222;
+    color: #ddd;
+    padding: 50px 0;
+}
+footer a {
+    color: #f8c040;
+    text-decoration: none;
+    margin: 0 10px;
+    transition: color 0.3s;
+}
+footer a:hover {color: #fff;}
+
+/* Scroll suave */
+html {scroll-behavior: smooth;}
+
+/* Responsive */
+@media(max-width:1024px){
+    .hero h1{font-size:3rem;}
+    .hero p{font-size:1.2rem;}
+    .ingredients{font-size:0.9rem;}
+}
+@media(max-width:768px){
+    .hero h1{font-size:2.5rem;}
+    .hero p{font-size:1.1rem;}
+    .ingredients{font-size:0.85rem;}
+}
+@media(max-width:480px){
+    .hero h1{font-size:2rem;}
+    .hero p{font-size:1rem;}
+}
